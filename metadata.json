@@ -1,0 +1,6 @@
+{
+  "name": "Chronos Attendance",
+  "description": "A comprehensive time and attendance tracking application featuring clock-in/out functionality, attendance logs, and real-time status updates.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

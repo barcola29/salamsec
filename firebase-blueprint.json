@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID" },
+        "email": { "type": "string", "description": "User's email" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "photoURL": { "type": "string", "description": "Profile picture URL" },
+        "role": { "type": "string", "enum": ["employee", "manager", "admin"], "description": "User's system role" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "AttendanceSession": {
+      "title": "Attendance Session",
+      "description": "A single clock-in/out record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to User entity" },
+        "clockIn": { "type": "string", "format": "date-time", "description": "Time of clock-in" },
+        "clockOut": { "type": "string", "format": "date-time", "description": "Time of clock-out (null if active)" },
+        "status": { "type": "string", "enum": ["active", "completed", "auto-closed"], "description": "Session status" },
+        "locationIn": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "locationOut": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "note": { "type": "string" }
+      },
+      "required": ["userId", "clockIn", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/attendance/{sessionId}": {
+      "schema": "AttendanceSession",
+      "description": "Attendance history sessions"
+    }
+  }
+}
